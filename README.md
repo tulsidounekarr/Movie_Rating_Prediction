@@ -1,27 +1,22 @@
-# 🎬 Movie Rating Prediction using Machine Learning
+# 💻 Laptop Price Prediction using Machine Learning
 
 ## 📌 Project Overview
 
-This project predicts movie ratings using Machine Learning based on various movie features such as **Genre, Director, Actors, Year, Duration, and Votes**. The model is trained on the IMDb Movies India dataset and uses a **Random Forest Regressor** to estimate movie ratings.
+This project predicts laptop prices using Machine Learning based on various laptop specifications such as Brand, Model, Processor, RAM, Storage, Graphics Card, Operating System, and other features.
 
-The project demonstrates the complete machine learning workflow, including data preprocessing, feature engineering, model training, evaluation, visualization, and model saving.
+The model uses a trained Machine Learning pipeline to estimate laptop prices based on user-provided specifications.
 
----
+The project demonstrates the complete Machine Learning workflow, including data preprocessing, feature engineering, model training, prediction, and deployment using Streamlit.
 
 ## 🚀 Features
 
-- Load and preprocess movie dataset
-- Handle missing values
-- Clean and transform data
-- Convert categorical data using One-Hot Encoding
-- Train a Random Forest Regression model
-- Predict movie ratings
-- Evaluate model performance
-- Visualize Actual vs Predicted Ratings
-- Predict ratings for new movies
-- Save the trained model using Joblib
-
----
+- Predict laptop prices based on specifications.
+- Select different laptop brands and models.
+- Consider processor, RAM, storage, and graphics specifications.
+- Process user inputs through a trained Machine Learning pipeline.
+- Display predicted laptop prices instantly.
+- Interactive web interface using Streamlit.
+- Reusable trained models saved using Pickle.
 
 ## 🛠 Technologies Used
 
@@ -29,228 +24,171 @@ The project demonstrates the complete machine learning workflow, including data 
 - Pandas
 - NumPy
 - Scikit-learn
-- Matplotlib
-- Joblib
-
----
+- Streamlit
+- Pickle
+- Jupyter Notebook
 
 ## 📂 Project Structure
 
-```
-Movie_Rating_Prediction/
+```text
+Laptop_Price_Prediction/
 │
-├── archive (1)/
-│   └── IMDb Movies India.csv
-│
-├── dataset/
-│   └── movies.csv
-│
-├── movie_rating_prediction.py
-├── movie_rating_model.pkl
-├── Actual_vs_Predicted.png
-├── README.md
+├── app.py
+├── data.xls
+├── df2.pkl
+├── pipe2.pkl
+├── Laptop_Price_Prediction_Notebook.ipynb
 ├── requirements.txt
-└── .gitignore
+└── README.md
 ```
-
----
 
 ## 📊 Dataset
 
-**Dataset Name:** IMDb Movies India Dataset
+Dataset File: `data.xls`
 
-The dataset contains information about Indian movies, including:
+The dataset contains laptop-related information and specifications used for price prediction.
 
-- Movie Name
-- Year
-- Genre
-- Duration
-- Director
-- Actor 1
-- Actor 2
-- Actor 3
-- Votes
-- Rating
+Features include:
 
----
+- Brand
+- Laptop Model
+- Processor
+- RAM
+- Storage
+- Graphics Card
+- Operating System
+- Screen Resolution
+- Other laptop specifications
+- Laptop Price (Target Variable)
 
 ## ⚙️ Machine Learning Workflow
 
 ### Step 1: Import Libraries
 
+Import the required Python libraries:
+
 - Pandas
-- Matplotlib
+- NumPy
 - Scikit-learn
-- Joblib
+- Pickle
+- Streamlit
 
 ### Step 2: Load Dataset
 
-Load the IMDb Movies India dataset using Pandas.
+Load the laptop dataset using Pandas and explore the available features.
 
-### Step 3: Data Cleaning
+### Step 3: Data Preprocessing
 
-- Remove missing values
-- Convert Year into integer
-- Convert Duration into integer
-- Convert Votes into integer
+- Handle missing values.
+- Clean and prepare laptop specifications.
+- Process categorical and numerical features.
+- Prepare the dataset for Machine Learning.
 
 ### Step 4: Feature Selection
 
-Input Features:
+Use laptop specifications such as brand, processor, RAM, storage, graphics, and other attributes as input features.
 
-- Genre
-- Director
-- Actor 1
-- Actor 2
-- Actor 3
-- Year
-- Duration
-- Votes
+**Target Variable:**
 
-Target:
+Laptop Price
 
-- Rating
+### Step 5: Model Training
 
-### Step 5: Train-Test Split
+Train the Machine Learning model using the prepared dataset.
 
-Split the dataset into:
+### Step 6: Model Pipeline
 
-- 80% Training Data
-- 20% Testing Data
+Use the trained preprocessing and prediction pipeline to process input features and generate price predictions.
 
-### Step 6: Data Preprocessing
+### Step 7: Model Saving
 
-Use **OneHotEncoder** to encode categorical features.
+Save the trained model and supporting data files:
 
-### Step 7: Model Training
-
-Train a **Random Forest Regressor** using Scikit-learn Pipeline.
-
-### Step 8: Prediction
-
-Predict ratings for the testing dataset.
-
-### Step 9: Model Evaluation
-
-Evaluate the model using:
-
-- Mean Absolute Error (MAE)
-- R² Score
-
-### Step 10: Visualization
-
-Plot Actual Ratings vs Predicted Ratings using Matplotlib.
-
-### Step 11: Save Model
-
-Save the trained model as:
-
-```
-movie_rating_model.pkl
+```text
+df2.pkl
+pipe2.pkl
 ```
 
----
+### Step 8: Price Prediction
 
-## 📈 Model Performance
+Accept laptop specifications from users through the Streamlit interface and predict the estimated laptop price.
 
-Evaluation Metrics:
+## 🎯 Sample Prediction
 
-- Mean Absolute Error (MAE): **0.83**
-- R² Score: **0.32**
-
-These values indicate the prediction error and how well the model explains the variance in movie ratings.
-
----
-
-## 📷 Output
-
-### Scatter Plot
-
-The project generates a scatter plot comparing Actual Ratings and Predicted Ratings.
-
-Output File:
-
-```
-Actual_vs_Predicted.png
-```
-
----
-
-## 🎯 Predict Rating for a New Movie
-
-Example Input:
+**Example Input:**
 
 | Feature | Value |
-|----------|-------|
-| Genre | Drama |
-| Director | Gaurav Bakshi |
-| Actor 1 | Rasika Dugal |
-| Actor 2 | Vivek Ghamande |
-| Actor 3 | Arvind Jangid |
-| Year | 2024 |
-| Duration | 120 |
-| Votes | 5000 |
+|---|---|
+| Brand | HP |
+| Model | Victus 15-fb0157AX |
+| Processor | 5th Gen i5 |
+| RAM | 8 GB |
+| Storage | 128 GB |
+| Graphics | 4GB AMD |
+| Operating System | Windows |
+| Screen Resolution | 1920 × 1080 |
 
-Predicted Rating:
+**Predicted Laptop Price:**
 
-```
-7.97
-```
+₹33,384.00
 
----
+*Example output generated by the application.*
 
 ## ▶️ How to Run the Project
 
-### Clone the Repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/tulsidounekarr/Movie_Rating_Prediction.git
+git clone https://github.com/tulsidounekarr/Laptop_Price_Prediction.git
 ```
 
-### Move to Project Folder
+### 2. Move to Project Folder
 
 ```bash
-cd Movie_Rating_Prediction
+cd Laptop_Price_Prediction
 ```
 
-### Install Required Libraries
+### 3. Install Required Libraries
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Run the Project
+### 4. Run the Streamlit Application
 
 ```bash
-python movie_rating_prediction.py
+python -m streamlit run app.py
 ```
 
----
+### 5. Open the Application
 
-## 📁 Output Files
+```text
+http://localhost:8501
+```
 
-- movie_rating_prediction.py
-- movie_rating_model.pkl
-- Actual_vs_Predicted.png
+## 📁 Important Project Files
 
----
+- `app.py` – Streamlit web application.
+- `data.xls` – Laptop dataset.
+- `df2.pkl` – Saved supporting data/model object.
+- `pipe2.pkl` – Trained Machine Learning pipeline.
+- `Laptop_Price_Prediction_Notebook.ipynb` – Jupyter Notebook containing the project workflow.
+- `requirements.txt` – Required Python libraries.
 
 ## 💡 Future Improvements
 
-- Improve prediction accuracy using feature engineering.
-- Try advanced regression models like XGBoost or CatBoost.
-- Build a Streamlit web application for user interaction.
-- Deploy the model on the cloud.
-
----
+- Improve prediction accuracy using advanced Machine Learning algorithms.
+- Add more laptop brands and latest models.
+- Include updated laptop datasets and market prices.
+- Enhance the user interface.
+- Add price comparison features.
+- Deploy the application on Streamlit Community Cloud.
 
 ## 👩‍💻 Author
 
 **Tulsi Dounekar**
 
-- GitHub: https://github.com/tulsidounekarr
-
----
+GitHub: https://github.com/tulsidounekarr
 
 ## ⭐ If you found this project helpful
 
